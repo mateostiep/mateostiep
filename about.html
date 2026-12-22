@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mateo Stiep</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Boldonse&family=Inter:wght@300&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body class="m-0 bg-[#DEE2D6]">
+    <!-- Header: ab md normale Navigation, darunter Menü-Button -->
+    <header class="absolute top-0 left-0 z-10 max-md:fixed max-md:transition-transform max-md:duration-300 max-md:data-hidden:-translate-y-full max-md:data-scrolled:bg-[#627264] flex w-full flex-wrap items-center justify-between px-[4vw] py-3 md:px-[3vw] max-md:has-[[aria-expanded=true]]:bg-[#627264] bg-[#627264]">
+        <a href="index.html">
+            <img src="assets/img/Logo_Back.png" alt="Logo" class="h-auto w-[clamp(35px,4vw,60px)]">
+        </a>
+
+        <button type="button" id="menu-button" class="flex cursor-pointer flex-col gap-1 p-1 md:hidden"
+                aria-label="Menu" aria-controls="menu" aria-expanded="false">
+            <span class="h-[5px] w-7 bg-[#F2F3EE]"></span>
+            <span class="h-[5px] w-7 bg-[#F2F3EE]"></span>
+            <span class="h-[5px] w-7 bg-[#F2F3EE]"></span>
+        </button>
+
+        <nav class="w-full md:w-auto">
+            <ul id="menu" class="hidden flex-col items-center gap-2 pt-5 pb-4 text-base md:pt-0 md:pb-0 md:flex md:flex-row md:gap-[4vw] md:text-[clamp(12px,1.3vw,20px)]">
+                <li><a href="index.html" class="block py-2 md:py-0 whitespace-nowrap text-[#F2F3EE]">Home</a></li>
+                <li><a href="projects.html" class="block py-2 md:py-0 whitespace-nowrap text-[#F2F3EE]">My Projects</a></li>
+                <li><a href="about.html" class="block py-2 md:py-0 whitespace-nowrap text-[#1D1D1F]">About Me</a></li>
+                <li><a href="contact.html" class="block py-2 md:py-0 whitespace-nowrap text-[#F2F3EE]">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Intro: Handy untereinander, ab md Text links und Kamera rechts -->
+    <section class="grid items-center gap-2 px-6 pt-24 md:grid-cols-2 md:gap-8 md:px-20 md:pt-[12vw]">
+        <div>
+            <h2 class="text-[11vw] leading-tight text-[#627264] md:text-[clamp(2rem,6vw,7rem)]">Hello, <br> I'm Mateo!</h2>
+            <p class="mt-4 font-['Inter',sans-serif] text-sm leading-relaxed md:text-base lg:text-[1.2vw]">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua.<span class="hidden md:inline"> At vero eos et accusam et justo duo dolores et Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam voluptua. At vero eos et accusam et justo duo dolores et</span></p>
+            <a href="https://www.instagram.com/" class="mt-5 md:mt-8 inline-block bg-[#627264] text-[#F2F3EE] rounded-[10px] px-5 py-2.5 text-xs leading-[1.8] md:px-9 md:py-4 md:text-sm lg:text-[max(14px,1vw)]">Instagram</a>
+        </div>
+        <img src="assets/img/camerafull.png" alt="camera" class="w-2/5 justify-self-end md:w-1/2 md:justify-self-center">
+    </section>
+
+    <!-- Bewegende Bildergalerie mit KI -->
+    <div class="relative z-1 my-12 overflow-hidden bg-[#627264] py-9 perspective-[1200px] md:my-20 md:py-[6vw]">
+      <div class="film-gallery-tilted">
+
+        <!-- REIHE 1: Läuft nach rechts -->
+        <div class="film-row" data-direction="right" data-speed="35">
+          <div class="film-track">
+            <div class="film-frame"><img src="assets/img/Platzhalterbild.png" alt="Film 1"></div>
+            <div class="film-frame"><img src="assets/img/Platzhalterbild.png" alt="Film 2"></div>
+            <div class="film-frame"><img src="assets/img/Platzhalterbild.png" alt="Film 3"></div>
+            <div class="film-frame"><img src="assets/img/Platzhalterbild.png" alt="Film 4"></div>
+            <div class="film-frame"><img src="assets/img/Platzhalterbild.png" alt="Film 5"></div>
+          </div>
+        </div>
+
+        <!-- REIHE 2: Läuft nach links -->
+        <div class="film-row" data-direction="left" data-speed="40">
+          <div class="film-track">
+            <div class="film-frame"><img src="assets/img/Platzhalterbild.png" alt="Film 6"></div>
+            <div class="film-frame"><img src="assets/img/Platzhalterbild.png" alt="Film 7"></div>
+            <div class="film-frame"><img src="assets/img/Platzhalterbild.png" alt="Film 8"></div>
+            <div class="film-frame"><img src="assets/img/Platzhalterbild.png" alt="Film 9"></div>
+            <div class="film-frame"><img src="assets/img/Platzhalterbild.png" alt="Film 10"></div>
+          </div>
+        </div>
+
+        <!-- REIHE 3: Läuft nach rechts -->
+        <div class="film-row" data-direction="right" data-speed="30">
+          <div class="film-track">
+            <div class="film-frame"><img src="assets/img/Platzhalterbild.png" alt="Film 11"></div>
+            <div class="film-frame"><img src="assets/img/Platzhalterbild.png" alt="Film 12"></div>
+            <div class="film-frame"><img src="assets/img/Platzhalterbild.png" alt="Film 13"></div>
+            <div class="film-frame"><img src="assets/img/Platzhalterbild.png" alt="Film 14"></div>
+            <div class="film-frame"><img src="assets/img/Platzhalterbild.png" alt="Film 15"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="flex items-center justify-between gap-6 px-6 pb-16 md:px-20">
+        <img src="assets/img/Platzhalterbild.png" alt="Platzhalterbild" class="w-[32%] md:w-1/4">
+        <p class="flex-1 text-center text-sm md:w-1/2 md:flex-none md:text-right md:text-[clamp(16px,2vw,25px)]">«Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed magna aliquyam erat, sed diam»</p>
+    </div>
+
+    <footer class="bg-[#627264] px-4 py-6">
+        <ul class="flex justify-center gap-10 md:gap-[5vw]">
+            <li>
+                <a href="https://instagram.com" aria-label="Instagram" class="flex size-14 items-center justify-center rounded-full bg-white/30 md:size-[100px]">
+                    <img src="assets/img/instagram.svg" alt="Logo Instagram" class="size-8 md:size-[90px]">
+                </a>
+            </li>
+            <li>
+                <a href="https://linkedin.com" aria-label="LinkedIn" class="flex size-14 items-center justify-center rounded-full bg-white/30 md:size-[100px]">
+                    <img src="assets/img/linkedin.svg" alt="Logo LinkedIn" class="size-8 md:size-[90px]">
+                </a>
+            </li>
+            <li>
+                <a href="https://snapchat.com" aria-label="Snapchat" class="flex size-14 items-center justify-center rounded-full bg-white/30 md:size-[100px]">
+                    <img src="assets/img/snapchat.svg" alt="Logo Snapchat" class="size-8 md:size-[90px]">
+                </a>
+            </li>
+        </ul>
+        <p class="mt-6 text-center text-sm text-[#F2F3EE] md:text-base">Imprint</p>
+    </footer>
+
+</body>
+</html>

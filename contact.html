@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mateo Stiep</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Boldonse&family=Inter:wght@300&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body class="m-0 bg-[#DEE2D6]">
+    <!-- Header: ab md normale Navigation, darunter Menü-Button -->
+    <header class="absolute top-0 left-0 z-10 max-md:fixed max-md:transition-transform max-md:duration-300 max-md:data-hidden:-translate-y-full max-md:data-scrolled:bg-[#627264] flex w-full flex-wrap items-center justify-between px-[4vw] py-3 md:px-[3vw] max-md:has-[[aria-expanded=true]]:bg-[#627264] bg-[#627264]">
+        <a href="index.html">
+            <img src="assets/img/Logo_Back.png" alt="Logo" class="h-auto w-[clamp(35px,4vw,60px)]">
+        </a>
+
+        <button type="button" id="menu-button" class="flex cursor-pointer flex-col gap-1 p-1 md:hidden"
+                aria-label="Menu" aria-controls="menu" aria-expanded="false">
+            <span class="h-[5px] w-7 bg-[#F2F3EE]"></span>
+            <span class="h-[5px] w-7 bg-[#F2F3EE]"></span>
+            <span class="h-[5px] w-7 bg-[#F2F3EE]"></span>
+        </button>
+
+        <nav class="w-full md:w-auto">
+            <ul id="menu" class="hidden flex-col items-center gap-2 pt-5 pb-4 text-base md:pt-0 md:pb-0 md:flex md:flex-row md:gap-[4vw] md:text-[clamp(12px,1.3vw,20px)]">
+                <li><a href="index.html" class="block py-2 md:py-0 whitespace-nowrap text-[#F2F3EE]">Home</a></li>
+                <li><a href="projects.html" class="block py-2 md:py-0 whitespace-nowrap text-[#F2F3EE]">My Projects</a></li>
+                <li><a href="about.html" class="block py-2 md:py-0 whitespace-nowrap text-[#F2F3EE]">About Me</a></li>
+                <li><a href="contact.html" class="block py-2 md:py-0 whitespace-nowrap text-[#1D1D1F]">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <h2 class="mt-28 px-4 text-center text-[clamp(2rem,7vw,8rem)] text-[#627264] md:mt-[12vw]">Contact me</h2>
+
+    <!-- Grüner Bereich wächst mit dem Inhalt mit -->
+    <section class="mt-12 bg-[#627264] px-6 py-8 text-[#F2F3EE] md:mt-[5vw] md:px-20 md:py-16">
+        <h4 class="mb-4 text-xl md:text-[2vw]">Get in touch</h4>
+        <p class="font-['Inter',sans-serif] text-base md:text-xl">Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut Lorem ipsum dolor sit amet,<span class="hidden md:inline"> amet, consetetur brsadipscing elitr, sed diam nonumy. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut Lorem ipsum dolor sit amet, amet, consetetur sadipscing elitr, sed diam nonumy. consetetur sadipscing elitr, sed diam nonumy.</span></p>
+        <hr class="my-3 border-t border-[#F2F3EE] md:my-6 md:border-t-2">
+        <p class="font-['Inter',sans-serif] text-base md:text-xl">E-mail</p>
+        <a href="mailto:mateostiep@gmail.com" class="mt-1 block text-[5vw] md:mt-3 md:text-[clamp(1rem,3vw,2rem)] wrap-anywhere">mateostiep@gmail.com</a>
+        <hr class="my-3 border-t border-[#F2F3EE] md:my-6 md:border-t-2">
+        <p class="font-['Inter',sans-serif] text-base md:text-xl">Phone</p>
+        <a href="tel:+41774794209" class="mt-1 block text-[5vw] md:mt-3 md:text-[clamp(1rem,3vw,2rem)] wrap-anywhere">077 479 42 09</a>
+        <hr class="mt-3 border-t border-[#F2F3EE] md:border-t-2">
+    </section>
+
+    <!-- Kontaktformular -->
+    <form id="contact-form" class="px-7 py-20 text-[#1D1D1F] md:px-20 md:py-28">
+        <fieldset>
+            <legend class="mb-3 text-xl md:text-3xl">Name <span class="text-[#C8463F]">*</span></legend>
+            <div class="grid grid-cols-2 gap-5">
+                <label class="text-[10px] md:text-sm"><input name="firstname" autocomplete="given-name" required class="block w-full rounded-lg bg-white px-3 py-2 md:px-4 md:py-3.5 font-['Inter',sans-serif] text-base">First name</label>
+                <label class="text-[10px] md:text-sm"><input name="lastname" autocomplete="family-name" required class="block w-full rounded-lg bg-white px-3 py-2 md:px-4 md:py-3.5 font-['Inter',sans-serif] text-base">Last name</label>
+            </div>
+        </fieldset>
+        <label for="email" class="mt-8 mb-3 block md:mt-10 text-xl md:text-3xl">E-mail <span class="text-[#C8463F]">*</span></label>
+        <input type="email" id="email" name="email" autocomplete="email" required class="block w-full rounded-lg bg-white px-3 py-2 md:px-4 md:py-3.5 font-['Inter',sans-serif] text-base">
+        <label for="message" class="mt-8 mb-3 block md:mt-10 text-xl md:text-3xl">Message</label>
+        <textarea id="message" name="message" rows="6" class="block w-full rounded-lg bg-white px-3 py-2 md:px-4 md:py-3.5 font-['Inter',sans-serif] text-base md:h-44"></textarea>
+        <button type="submit" class="mt-8 w-full cursor-pointer bg-[#C8463F] text-[#F2F3EE] md:mt-10 md:w-auto rounded-[10px] px-5 py-2.5 text-xs leading-[1.8] md:px-9 md:py-4 md:text-sm lg:text-[max(14px,1vw)]">Submit</button>
+    </form>
+
+    <footer class="bg-[#627264] px-4 py-6">
+        <ul class="flex justify-center gap-10 md:gap-[5vw]">
+            <li>
+                <a href="https://instagram.com" aria-label="Instagram" class="flex size-14 items-center justify-center rounded-full bg-white/30 md:size-[100px]">
+                    <img src="assets/img/instagram.svg" alt="Logo Instagram" class="size-8 md:size-[90px]">
+                </a>
+            </li>
+            <li>
+                <a href="https://linkedin.com" aria-label="LinkedIn" class="flex size-14 items-center justify-center rounded-full bg-white/30 md:size-[100px]">
+                    <img src="assets/img/linkedin.svg" alt="Logo LinkedIn" class="size-8 md:size-[90px]">
+                </a>
+            </li>
+            <li>
+                <a href="https://snapchat.com" aria-label="Snapchat" class="flex size-14 items-center justify-center rounded-full bg-white/30 md:size-[100px]">
+                    <img src="assets/img/snapchat.svg" alt="Logo Snapchat" class="size-8 md:size-[90px]">
+                </a>
+            </li>
+        </ul>
+        <p class="mt-6 text-center text-sm text-[#F2F3EE] md:text-base">Imprint</p>
+    </footer>
+
+</body>
+</html>

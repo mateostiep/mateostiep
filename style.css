@@ -1,0 +1,103 @@
+/* Nur noch, was mit Tailwind umständlich wäre: Schrift und Filmstreifen */
+
+body {
+    font-family: "Boldonse", sans-serif;
+    line-height: normal;
+}
+
+/* Bewegende Bildergalerie mit KI */
+
+.film-gallery-tilted {
+    transform: rotate(-2.5deg) rotateY(3deg) scale(1.06);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(6px, 0.8vw, 12px);
+}
+
+.film-row {
+    background-color: #0b0b0b;
+    padding: clamp(12px, 1.5vw, 22px) 0;
+    border-top: 2px solid #222;
+    border-bottom: 2px solid #222;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.65);
+    overflow: hidden;
+    display: flex;
+    position: relative;
+}
+
+.film-row:hover .film-track {
+    animation-play-state: paused;
+}
+
+.film-track {
+    display: flex;
+    width: max-content;
+    will-change: transform;
+}
+
+.film-row[data-direction="left"] .film-track {
+    animation: scrollLeft var(--duration, 35s) linear infinite;
+}
+
+.film-row[data-direction="right"] .film-track {
+    animation: scrollRight var(--duration, 35s) linear infinite;
+}
+
+.film-frame {
+    position: relative;
+    /* Responsive Größe: wächst flüssig mit dem Bildschirm */
+    width: clamp(140px, 18vw, 260px);
+    height: clamp(140px, 18vw, 260px);
+    margin-right: clamp(10px, 1.4vw, 20px);
+    background-color: #1a1a1a;
+    flex-shrink: 0;
+}
+
+.film-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: contrast(1.05) saturate(0.95);
+}
+
+/* Gelbe Analog-Film-Beschriftung */
+.film-frame::before,
+.film-frame::after {
+    font-family: 'Courier New', Courier, monospace;
+    position: absolute;
+    font-size: clamp(7px, 0.7vw, 10px);
+    letter-spacing: 1.5px;
+    color: rgba(235, 190, 80, 0.75);
+    font-weight: bold;
+    pointer-events: none;
+}
+
+.film-frame::before {
+    content: "Gallery";
+    top: clamp(-16px, -1.2vw, -10px);
+    left: 6px;
+}
+
+.film-frame::after {
+    content: "About Me";
+    bottom: clamp(-16px, -1.2vw, -10px);
+    right: 6px;
+}
+
+@keyframes scrollLeft {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+@keyframes scrollRight {
+    0% { transform: translateX(-50%); }
+    100% { transform: translateX(0); }
+}
+
+/* Mobile Optimierung */
+@media (max-width: 768px) {
+    .film-gallery-tilted {
+        transform: rotate(-2deg) scale(1.08);
+    }
+}

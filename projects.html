@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mateo Stiep</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Boldonse&family=Inter:wght@300&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body class="m-0 bg-[#DEE2D6]">
+    <!-- Header: ab md normale Navigation, darunter Menü-Button -->
+    <header class="absolute top-0 left-0 z-10 max-md:fixed max-md:transition-transform max-md:duration-300 max-md:data-hidden:-translate-y-full max-md:data-scrolled:bg-[#627264] flex w-full flex-wrap items-center justify-between px-[4vw] py-3 md:px-[3vw] max-md:has-[[aria-expanded=true]]:bg-[#627264] bg-[#627264]">
+        <a href="index.html">
+            <img src="assets/img/Logo_Back.png" alt="Logo" class="h-auto w-[clamp(35px,4vw,60px)]">
+        </a>
+
+        <button type="button" id="menu-button" class="flex cursor-pointer flex-col gap-1 p-1 md:hidden"
+                aria-label="Menu" aria-controls="menu" aria-expanded="false">
+            <span class="h-[5px] w-7 bg-[#F2F3EE]"></span>
+            <span class="h-[5px] w-7 bg-[#F2F3EE]"></span>
+            <span class="h-[5px] w-7 bg-[#F2F3EE]"></span>
+        </button>
+
+        <nav class="w-full md:w-auto">
+            <ul id="menu" class="hidden flex-col items-center gap-2 pt-5 pb-4 text-base md:pt-0 md:pb-0 md:flex md:flex-row md:gap-[4vw] md:text-[clamp(12px,1.3vw,20px)]">
+                <li><a href="index.html" class="block py-2 md:py-0 whitespace-nowrap text-[#F2F3EE]">Home</a></li>
+                <li><a href="projects.html" class="block py-2 md:py-0 whitespace-nowrap text-[#1D1D1F]">My Projects</a></li>
+                <li><a href="about.html" class="block py-2 md:py-0 whitespace-nowrap text-[#F2F3EE]">About Me</a></li>
+                <li><a href="contact.html" class="block py-2 md:py-0 whitespace-nowrap text-[#F2F3EE]">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <h2 class="mt-28 px-4 text-center text-[clamp(2rem,7vw,8rem)] text-[#627264] md:mt-[12vw]">My Projects</h2>
+
+    <!-- Filter: bricht auf kleinen Bildschirmen um -->
+    <div class="filter mt-8 flex flex-wrap justify-center gap-3 px-4 md:mt-[8vw]">
+        <label class="cursor-pointer">
+            <input type="checkbox" value="concerts" class="peer sr-only">
+            <span class="block rounded-2xl border-2 border-[#1c1c1e] px-4 py-2 text-xs text-[#1c1c1e] peer-not-checked:hover:bg-[#cbd2c7] peer-checked:bg-[#1c1c1e] peer-checked:text-[#F2F3EE] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 md:px-6 md:py-3 lg:text-[1.2vw]">Concerts</span>
+        </label>
+        <label class="cursor-pointer">
+            <input type="checkbox" value="portraits" class="peer sr-only">
+            <span class="block rounded-2xl border-2 border-[#1c1c1e] px-4 py-2 text-xs text-[#1c1c1e] peer-not-checked:hover:bg-[#cbd2c7] peer-checked:bg-[#1c1c1e] peer-checked:text-[#F2F3EE] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 md:px-6 md:py-3 lg:text-[1.2vw]">Portraits</span>
+        </label>
+        <label class="cursor-pointer">
+            <input type="checkbox" value="objects" class="peer sr-only">
+            <span class="block rounded-2xl border-2 border-[#1c1c1e] px-4 py-2 text-xs text-[#1c1c1e] peer-not-checked:hover:bg-[#cbd2c7] peer-checked:bg-[#1c1c1e] peer-checked:text-[#F2F3EE] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 md:px-6 md:py-3 lg:text-[1.2vw]">Objects</span>
+        </label>
+        <label class="cursor-pointer">
+            <input type="checkbox" value="weddings" class="peer sr-only">
+            <span class="block rounded-2xl border-2 border-[#1c1c1e] px-4 py-2 text-xs text-[#1c1c1e] peer-not-checked:hover:bg-[#cbd2c7] peer-checked:bg-[#1c1c1e] peer-checked:text-[#F2F3EE] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 md:px-6 md:py-3 lg:text-[1.2vw]">Weddings</span>
+        </label>
+        <label class="cursor-pointer">
+            <input type="checkbox" value="nature" class="peer sr-only">
+            <span class="block rounded-2xl border-2 border-[#1c1c1e] px-4 py-2 text-xs text-[#1c1c1e] peer-not-checked:hover:bg-[#cbd2c7] peer-checked:bg-[#1c1c1e] peer-checked:text-[#F2F3EE] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 md:px-6 md:py-3 lg:text-[1.2vw]">Nature</span>
+        </label>
+        <label class="cursor-pointer">
+            <input type="checkbox" value="cities" class="peer sr-only">
+            <span class="block rounded-2xl border-2 border-[#1c1c1e] px-4 py-2 text-xs text-[#1c1c1e] peer-not-checked:hover:bg-[#cbd2c7] peer-checked:bg-[#1c1c1e] peer-checked:text-[#F2F3EE] peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 md:px-6 md:py-3 lg:text-[1.2vw]">Cities</span>
+        </label>
+    </div>
+
+    <!-- Galerie: 1 / 2 / 3 Spalten -->
+    <div class="galleryprojects grid grid-cols-1 gap-5 px-5 py-12 sm:grid-cols-2 md:px-10 lg:grid-cols-3 lg:px-20 lg:py-24">
+        <figure data-category="nature" class="relative aspect-4/3 overflow-hidden rounded-[20px]">
+            <img src="assets/img/gastlosen.jpg" alt="Gastlosen" loading="lazy" class="size-full object-cover">
+            <figcaption class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/60 to-transparent px-5 pt-10 pb-3 text-[7vw] text-white sm:text-2xl lg:text-[1.6vw]">Gastlosen</figcaption>
+        </figure>
+        <figure data-category="concerts" class="relative aspect-4/3 overflow-hidden rounded-[20px]">
+            <img src="assets/img/TomGregory.jpg" alt="Tom Gregory" loading="lazy" class="size-full object-cover">
+            <figcaption class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/60 to-transparent px-5 pt-10 pb-3 text-[7vw] text-white sm:text-2xl lg:text-[1.6vw]">Tom Gregory</figcaption>
+        </figure>
+        <figure data-category="concerts" class="relative aspect-4/3 overflow-hidden rounded-[20px]">
+            <img src="assets/img/KTtunstall.jpg" alt="KT Tunstall" loading="lazy" class="size-full object-cover">
+            <figcaption class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/60 to-transparent px-5 pt-10 pb-3 text-[7vw] text-white sm:text-2xl lg:text-[1.6vw]">KT Tunstall</figcaption>
+        </figure>
+        <figure data-category="concerts" class="relative aspect-4/3 overflow-hidden rounded-[20px]">
+            <img src="assets/img/Wintershome.jpg" alt="Wintershome" loading="lazy" class="size-full object-cover">
+            <figcaption class="absolute inset-x-0 bottom-0 bg-linear-to-t from-black/60 to-transparent px-5 pt-10 pb-3 text-[7vw] text-white sm:text-2xl lg:text-[1.6vw]">Wintershome</figcaption>
+        </figure>
+        
+
+        
+    </div>
+
+    <footer class="bg-[#627264] px-4 py-6">
+        <ul class="flex justify-center gap-10 md:gap-[5vw]">
+            <li>
+                <a href="https://instagram.com" aria-label="Instagram" class="flex size-14 items-center justify-center rounded-full bg-white/30 md:size-[100px]">
+                    <img src="assets/img/instagram.svg" alt="Logo Instagram" class="size-8 md:size-[90px]">
+                </a>
+            </li>
+            <li>
+                <a href="https://linkedin.com" aria-label="LinkedIn" class="flex size-14 items-center justify-center rounded-full bg-white/30 md:size-[100px]">
+                    <img src="assets/img/linkedin.svg" alt="Logo LinkedIn" class="size-8 md:size-[90px]">
+                </a>
+            </li>
+            <li>
+                <a href="https://snapchat.com" aria-label="Snapchat" class="flex size-14 items-center justify-center rounded-full bg-white/30 md:size-[100px]">
+                    <img src="assets/img/snapchat.svg" alt="Logo Snapchat" class="size-8 md:size-[90px]">
+                </a>
+            </li>
+        </ul>
+        <p class="mt-6 text-center text-sm text-[#F2F3EE] md:text-base">Imprint</p>
+    </footer>
+
+</body>
+</html>

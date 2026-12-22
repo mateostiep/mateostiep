@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mateo Stiep</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Boldonse&family=Inter:wght@300&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body class="m-0 bg-[#DEE2D6]">
+    <!-- Header: ab md normale Navigation, darunter Menü-Button -->
+    <header class="absolute top-0 left-0 z-10 max-md:fixed max-md:transition-transform max-md:duration-300 max-md:data-hidden:-translate-y-full max-md:data-scrolled:bg-[#627264] flex w-full flex-wrap items-center justify-between px-[4vw] py-3 md:px-[3vw] max-md:has-[[aria-expanded=true]]:bg-[#627264]">
+        <a href="index.html">
+            <img src="assets/img/Logo_Back.png" alt="Logo" class="h-auto w-[clamp(35px,4vw,60px)]">
+        </a>
+
+        <button type="button" id="menu-button" class="flex cursor-pointer flex-col gap-1 p-1 md:hidden"
+                aria-label="Menu" aria-controls="menu" aria-expanded="false">
+            <span class="h-[5px] w-7 bg-[#F2F3EE]"></span>
+            <span class="h-[5px] w-7 bg-[#F2F3EE]"></span>
+            <span class="h-[5px] w-7 bg-[#F2F3EE]"></span>
+        </button>
+
+        <nav class="w-full md:w-auto">
+            <ul id="menu" class="hidden flex-col items-center gap-2 pt-5 pb-4 text-base md:pt-0 md:pb-0 md:flex md:flex-row md:gap-[4vw] md:text-[clamp(12px,1.3vw,20px)]">
+                <li><a href="index.html" class="block py-2 md:py-0 whitespace-nowrap text-[#1D1D1F]">Home</a></li>
+                <li><a href="projects.html" class="block py-2 md:py-0 whitespace-nowrap text-[#F2F3EE]">My Projects</a></li>
+                <li><a href="about.html" class="block py-2 md:py-0 whitespace-nowrap text-[#F2F3EE]">About Me</a></li>
+                <li><a href="contact.html" class="block py-2 md:py-0 whitespace-nowrap text-[#F2F3EE]">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Startbereich: Höhe richtet sich nach der Bildschirmbreite -->
+    <section class="relative h-[142vw] overflow-hidden md:h-[70vw]">
+        <img src="assets/img/Hintergrund.png" alt="Hintergrund" class="absolute inset-0 -z-10 size-full object-cover object-top">
+        <h1 class="absolute top-14 w-full text-center text-[23vw] text-[#627264] md:-top-[1vw] md:text-[24.2vw]">mateo</h1>
+        <img src="assets/img/Startbild2.png" alt="Startbild" class="absolute bottom-0 left-0 h-[82%] w-full object-contain object-bottom md:left-[30%] md:h-auto md:max-h-full md:w-2/5">
+    </section>
+
+    <!-- Projekte: Handy 1 Spalte, ab sm 3 Spalten -->
+    <section class="py-16 text-center md:px-[5vw] md:py-24">
+        <h3 class="mb-10 text-2xl text-[#1D1D1F] md:mb-14 md:text-[3vw]">My latest projects</h3>
+        <!-- Handy: Slider über die ganze Breite, ab md drei Spalten -->
+        <div class="relative">
+            <div id="slider" class="flex snap-x snap-mandatory overflow-x-auto text-left [scrollbar-width:none] md:grid md:grid-cols-3 md:gap-5">
+            <article class="relative w-full shrink-0 snap-center md:w-auto">
+                <img src="assets/img/TomGregory.jpg" alt="Tom Gregory" class="aspect-3/2 w-full object-cover object-[center_40%] md:aspect-auto md:h-64 md:rounded-xl lg:h-[300px]">
+                <h4 class="absolute bottom-3 left-5 text-[8vw] text-[#F2F3EE] md:bottom-2 md:left-4 md:text-[2vw]">Tom Gregory</h4>
+            </article>
+            <article class="relative w-full shrink-0 snap-center md:w-auto">
+                <img src="assets/img/kttunstall.jpg" alt="KT Tunstall" class="aspect-3/2 w-full object-cover object-[center_40%] md:aspect-auto md:h-64 md:rounded-xl lg:h-[300px]">
+                <h4 class="absolute bottom-3 left-5 text-[8vw] text-[#F2F3EE] md:bottom-2 md:left-4 md:text-[2vw]">KT Tunstall</h4>
+            </article>
+            <article class="relative w-full shrink-0 snap-center md:w-auto">
+                <img src="assets/img/Wintershome.jpg" alt="Wintershome" class="aspect-3/2 w-full object-cover object-[center_40%] md:aspect-auto md:h-64 md:rounded-xl lg:h-[300px]">
+                <h4 class="absolute bottom-3 left-5 text-[8vw] text-[#F2F3EE] md:bottom-2 md:left-4 md:text-[2vw]">Wintershome</h4>
+            </article>
+            </div>
+            <button type="button" id="slider-prev" aria-label="Previous project" class="absolute top-1/2 left-3 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#627264] text-[#F2F3EE] md:hidden"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M20 12H4M11 5l-7 7 7 7"/></svg></button>
+            <button type="button" id="slider-next" aria-label="Next project" class="absolute top-1/2 right-3 flex size-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full bg-[#627264] text-[#F2F3EE] md:hidden"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M4 12h16M13 5l7 7-7 7"/></svg></button>
+        </div>
+        <a href="projects.html" class="mt-8 md:mt-14 inline-block bg-[#627264] text-[#F2F3EE] rounded-[10px] px-5 py-2.5 text-xs leading-[1.8] md:px-9 md:py-4 md:text-sm lg:text-[max(14px,1vw)]">Explore More</a>
+    </section>
+
+    <!-- Name und Portrait -->
+    <section class="relative pb-12 text-center">
+        <div class="absolute inset-x-0 top-0 -z-10 h-3/5 bg-[#627264]"></div>
+        <div class="grid grid-cols-12 py-[6vw] text-left text-[#F2F3EE]">
+            <h5 class="col-start-2 col-end-8 text-[clamp(2rem,7vw,100px)] md:col-start-4 md:col-end-7">Mateo</h5>
+            <h5 class="col-start-8 col-end-13 self-center text-[clamp(2.5rem,10vw,150px)]">Len</h5>
+            <h5 class="col-start-4 col-end-12 text-[clamp(1.5rem,5vw,70px)] md:col-start-6">Stiep</h5>
+        </div>
+        <div class="relative mx-auto w-[52%] md:w-1/4">
+            <img src="assets/img/Portrait.png" alt="Portrait" class="w-full rounded-xl">
+            <a href="about.html" class="absolute bottom-0 translate-y-1/2 left-[10%] whitespace-nowrap md:left-[13%] inline-block bg-[#627264] text-[#F2F3EE] rounded-[10px] px-5 py-2.5 text-xs leading-[1.8] md:px-9 md:py-4 md:text-sm lg:text-[max(14px,1vw)]">About Me</a>
+        </div>
+    </section>
+
+    <section class="px-4 pt-20 pb-20 text-center md:pt-32 md:pb-28">
+        <h3 class="mb-8 text-2xl text-[#1D1D1F] md:mb-12 md:text-[3vw]">Get in touch!</h3>
+        <a href="contact.html" class="inline-block bg-[#627264] text-[#F2F3EE] rounded-[10px] px-5 py-2.5 text-xs leading-[1.8] md:px-9 md:py-4 md:text-sm lg:text-[max(14px,1vw)]">Contact Me</a>
+    </section>
+
+    <footer class="bg-[#627264] px-4 py-6">
+        <ul class="flex justify-center gap-10 md:gap-[5vw]">
+            <li>
+                <a href="https://instagram.com" aria-label="Instagram" class="flex size-14 items-center justify-center rounded-full bg-white/30 md:size-[100px]">
+                    <img src="assets/img/instagram.svg" alt="Logo Instagram" class="size-8 md:size-[90px]">
+                </a>
+            </li>
+            <li>
+                <a href="https://linkedin.com" aria-label="LinkedIn" class="flex size-14 items-center justify-center rounded-full bg-white/30 md:size-[100px]">
+                    <img src="assets/img/linkedin.svg" alt="Logo LinkedIn" class="size-8 md:size-[90px]">
+                </a>
+            </li>
+            <li>
+                <a href="https://snapchat.com" aria-label="Snapchat" class="flex size-14 items-center justify-center rounded-full bg-white/30 md:size-[100px]">
+                    <img src="assets/img/snapchat.svg" alt="Logo Snapchat" class="size-8 md:size-[90px]">
+                </a>
+            </li>
+        </ul>
+        <p class="mt-6 text-center text-sm text-[#F2F3EE] md:text-base">Imprint</p>
+    </footer>
+
+</body>
+</html>
